@@ -1,0 +1,12 @@
+spec_version: 1
+name: "bizops_env"
+version: "1.0.0"
+description: "Real-world office simulation for agentic workflow evaluation."
+type: "space"
+runtime: "fastapi"
+app: "server.app:app"
+port: 8000
+tags:
+  - "openenv"
+  - "real-world-simulation"
+
