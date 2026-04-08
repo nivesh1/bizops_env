@@ -18,8 +18,12 @@ class Action(BaseModel):
     content: Optional[str] = None
 
 class Observation(BaseModel):
-    screen_text: str = Field(..., description="The current UI state text")
-    items: List[EmailItem] = Field(default_factory=list)
+    # Change screen_text to be Optional so it doesn't throw a "Field required" error
+    screen_text: Optional[str] = "No screen text provided" 
+    echoed_message: Optional[str] = None
+    items: Optional[list] = []
+    # Add any other fields you saw in the error message
+    reward: Optional[float] = 0.0
 
 class State(BaseModel):
     emails: List[EmailItem]

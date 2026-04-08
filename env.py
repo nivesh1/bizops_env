@@ -40,11 +40,12 @@ class EmailTriageEnv:
         return self._state
 
     def _get_observation(self) -> Observation:
-        screen_text = f"Inbox — {len(self._state.emails)} emails | Step {self._state.step_count}"
-        return Observation(
-            screen_text=screen_text,
-            items=self._state.emails
-        )
+    screen_text = f"Inbox — {len(self._state.emails)} emails | Step {self._state.step_count}"
+    return Observation(
+        screen_text=screen_text,
+        # Use .dict() or vars() to ensure they are plain data, not complex objects
+        items=[e.dict() if hasattr(e, 'dict') else vars(e) for e in self._state.emails]
+    )
 
     def _compute_reward(self, action: Action) -> Reward:
         if action.action_type == "submit":
